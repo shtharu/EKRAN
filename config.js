@@ -1,0 +1,1 @@
+window.EKRAN_CONFIG = { API_URL: "" };
