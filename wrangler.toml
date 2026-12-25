@@ -1,0 +1,7 @@
+name = "edison-ekran-orders"
+main = "worker.js"
+compatibility_date = "2026-12-25"
+
+[vars]
+# Replace with the exact GitHub Pages origin before launch.
+ALLOWED_ORIGIN = "*"
