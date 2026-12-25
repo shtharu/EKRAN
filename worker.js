@@ -1,5 +1,5 @@
 const CATALOG={
-espresso:{name:"Эспрессо",prices:{250:150},addons:["extra","vanilla"]},
+espresso:{name:"Эспрессо",prices:{30:150},addons:["extra","vanilla"]},
 americano:{name:"Американо",prices:{250:160,350:190,450:220},addons:["extra","vanilla"]},
 cappuccino:{name:"Капучино",prices:{250:190,350:230,450:270},addons:["altmilk","extra","vanilla","caramel"]},
 latte:{name:"Латте",prices:{250:200,350:240,450:280},addons:["altmilk","extra","vanilla","caramel"]},
@@ -10,7 +10,7 @@ spice:{name:"Пряный бархат",prices:{250:270,350:320,450:370},addons:
 matcha:{name:"Матча латте",prices:{250:250,350:300,450:350},addons:["altmilk","vanilla"]},
 cocoa:{name:"Какао",prices:{250:220,350:270,450:320},addons:["altmilk"]},
 sea:{name:"Облепиха — лемонграсс",prices:{250:210,350:250,450:290},addons:["ginger"]},
-cinnamon:{name:"Синнабон",prices:{250:190},addons:[]}
+cinnamon:{name:"Синнабон",prices:{1:190},unitLabel:"порция",addons:[]}
 };
 const ADDONS={extra:{name:"Доп. эспрессо",price:60},altmilk:{name:"Альтернативное молоко",price:50},vanilla:{name:"Ванильный сироп",price:40},caramel:{name:"Карамельный сироп",price:40},ginger:{name:"Имбирный сироп",price:40}};
 const reply=(data,status,headers)=>new Response(JSON.stringify(data),{status,headers:{...headers,"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
@@ -35,7 +35,7 @@ if(!p||!p.prices[size]||!Number.isInteger(qty)||qty<1||qty>20||!Array.isArray(ro
 const addons=[...new Set(row.addons)];
 if(addons.length>5||addons.some(a=>!p.addons.includes(a)||!ADDONS[a]))return reply({ok:false,error:"Недопустимая добавка."},400,headers);
 const unit=p.prices[size]+addons.reduce((sum,a)=>sum+ADDONS[a].price,0);total+=unit*qty;
-lines.push("• "+p.name+" · "+size+" мл × "+qty+" — "+(unit*qty)+" ₽"+(addons.length?"\n   + "+addons.map(a=>ADDONS[a].name).join(", "):""));
+lines.push("• "+p.name+" · "+(p.unitLabel||size+" мл")+" × "+qty+" — "+(unit*qty)+" ₽"+(addons.length?"\n   + "+addons.map(a=>ADDONS[a].name).join(", "):""));
 }
 if(total>100000)return reply({ok:false,error:"Слишком большая сумма заказа."},400,headers);
 const orderNumber="E"+Date.now().toString().slice(-6);
